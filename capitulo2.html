@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Para Ella | Capítulo 2: Ojitos Lindos</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Poppins:wght@300;400;600&family=Dancing+Script:wght@600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        /* --- TEMA: NEON MELANCHOLY (PLAYA) --- */
+        :root {
+            --neon-yellow: #ffeb3b;
+            --neon-pink: #ff007f;
+            --neon-blue: #00e5ff;
+            --sunset-orange: #ff5722;
+            --white: #fff;
+            /* Gradiente de Playa Neón */
+            --bg-gradient: linear-gradient(180deg,
+                    var(--neon-yellow) 0%,
+                    var(--sunset-orange) 45%,
+                    var(--neon-pink) 70%,
+                    var(--neon-blue) 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+            height: 100dvh;
+            font-family: "Poppins", sans-serif;
+            background: var(--bg-gradient);
+            color: var(--white);
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        /* --- FONDO ANIMADO --- */
+        .giant-sun {
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 250px;
+            height: 250px;
+            background: #ffd700;
+            border-radius: 50%;
+            border: 4px solid #000;
+            box-shadow: 0 0 40px var(--sunset-orange);
+            z-index: -3;
+            animation: spinSun 30s linear infinite;
+        }
+
+        .sun-rays {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 220%;
+            height: 15px;
+            background: #ffd700;
+            transform: translate(-50%, -50%);
+            border: 1px solid #000;
+            z-index: -1;
+        }
+
+        @keyframes spinSun {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            animation: floatCloud linear infinite;
+            z-index: -2;
+            opacity: 0.8;
+            border: 2px solid #000;
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .cloud::after {
+            content: "";
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            width: 30px;
+            height: 30px;
+            background: inherit;
+            border-radius: 50%;
+            border-top: 2px solid #000;
+            border-left: 2px solid #000;
+        }
+
+        @keyframes floatCloud {
+            from {
+                left: -150px;
+            }
+
+            to {
+                left: 110vw;
+            }
+        }
+
+        /* VUELVEN LAS OLAS */
+        .waves-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 25vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%2300E5FF" fill-opacity="0.6" stroke="%23000" stroke-width="1" d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: 50% 100%;
+            animation: waveMove 10s linear infinite;
+        }
+
+        .wave:nth-child(2) {
+            bottom: 5px;
+            opacity: 0.8;
+            animation-duration: 15s;
+            animation-direction: reverse;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%23FF007F" fill-opacity="0.5" stroke="%23000" stroke-width="1" d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+        }
+
+        @keyframes waveMove {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* VUELVEN LAS BURBUJAS */
+        .bubble-heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            animation: floatUp linear infinite;
+            z-index: 0;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* VUELVEN LAS PALMERAS */
+        .palm-tree {
+            position: fixed;
+            bottom: -10px;
+            z-index: 1;
+            pointer-events: none;
+            filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.3));
+        }
+
+        .palm-left {
+            left: -30px;
+            height: 280px;
+            transform: rotate(5deg);
+        }
+
+        .palm-right {
+            right: -20px;
+            height: 320px;
+            transform: rotate(-10deg);
+        }
+
+        /* --- UI PRINCIPAL --- */
+        .pages-container {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            transform: scale(0.85) rotate(-3deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 4rem 1rem 120px 1rem;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) rotate(0deg);
+        }
+
+        #page-0 {
+            justify-content: center;
+        }
+
+        h1 {
+            font-family: "Permanent Marker", cursive;
+            font-size: 3.2rem;
+            text-align: center;
+            color: #fff;
+            text-shadow: 3px 3px 0 #000;
+            margin: 0;
+            line-height: 1.1;
+            transform: rotate(-3deg);
+            z-index: 2;
+            width: 100%;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: #000;
+            color: var(--neon-yellow);
+            padding: 4px 12px;
+            transform: rotate(2deg);
+            margin-bottom: 0.5rem;
+            box-shadow: 2px 2px 0 #fff;
+            display: inline-block;
+        }
+
+        .romantic-text {
+            font-family: "Dancing Script", cursive;
+            font-size: 1.4rem;
+            margin-top: 1rem;
+            text-align: center;
+            line-height: 1.4;
+            text-shadow: 2px 2px 0 #000;
+            color: #fff;
+            transform: rotate(-1deg);
+            max-width: 90%;
+        }
+
+        .poem-block {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid #fff;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 1.5rem;
+            text-align: center;
+            max-width: 320px;
+            box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5);
+            font-family: "Poppins";
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* CORAZÓN MELANCÓLICO */
+        .sad-heart-container {
+            width: 120px;
+            height: 120px;
+            margin: 1.5rem auto;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s;
+            filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.4));
+        }
+
+        .sad-heart-container:active {
+            transform: scale(0.95);
+        }
+
+        .sad-heart-body {
+            font-size: 7rem;
+            color: var(--neon-pink);
+            text-shadow: 3px 3px 0 #000;
+            animation: beatSad 2s infinite ease-in-out;
+        }
+
+        .sad-eye {
+            position: absolute;
+            top: 40%;
+            left: 30%;
+            width: 12px;
+            height: 12px;
+            background: #000;
+            border-radius: 50%;
+        }
+
+        .sad-eye.right {
+            left: 60%;
+        }
+
+        .tear {
+            position: absolute;
+            top: 50%;
+            left: 30%;
+            width: 6px;
+            height: 10px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            border: 1px solid #000;
+            opacity: 0;
+        }
+
+        .sad-heart-container:hover .tear {
+            animation: cryTear 1.5s infinite;
+        }
+
+        @keyframes beatSad {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes cryTear {
+            0% {
+                top: 50%;
+                opacity: 1;
+            }
+
+            100% {
+                top: 70%;
+                opacity: 0;
+            }
+        }
+
+        /* VINILO */
+        .vinyl-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 1.5rem auto;
+            background: #111;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spinVinyl 8s linear infinite;
+        }
+
+        .vinyl-label {
+            width: 80px;
+            height: 80px;
+            background: var(--neon-yellow);
+            border-radius: 50%;
+            border: 12px solid var(--neon-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #000;
+        }
+
+        @keyframes spinVinyl {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Controles de Música */
+        .music-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .control-btn {
+            background: #fff;
+            border: 2px solid #000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 #000;
+            color: #000;
+        }
+
+        .control-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 #000;
+        }
+
+        /* GALERÍA STACK */
+        .photo-stack {
+            position: relative;
+            width: 240px;
+            height: 300px;
+            margin: 1.5rem auto;
+            perspective: 1000px;
+        }
+
+        .photo-card {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            padding: 8px 8px 35px 8px;
+            border: 2px solid #000;
+            box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+            transform-origin: center bottom;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 1px solid #ccc;
+        }
+
+        .photo-card p {
+            position: absolute;
+            bottom: 5px;
+            width: 100%;
+            text-align: center;
+            font-family: "Permanent Marker";
+            font-size: 1rem;
+            color: #000;
+            margin: 0;
+        }
+
+        .photo-card:nth-child(1) {
+            transform: rotate(-3deg);
+            z-index: 3;
+            background: #fff;
+        }
+
+        .photo-card:nth-child(2) {
+            transform: rotate(3deg);
+            z-index: 2;
+            background: var(--neon-yellow);
+        }
+
+        .photo-card:nth-child(3) {
+            transform: rotate(-1deg);
+            z-index: 1;
+            background: var(--neon-pink);
+        }
+
+        .photo-card.swiped {
+            transform: translateX(200px) rotate(45deg);
+            opacity: 0;
+        }
+
+        /* PLANES */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 1rem;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .plan-card {
+            background: #fff;
+            color: #000;
+            padding: 1rem 0.5rem;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0 var(--neon-blue);
+            text-align: center;
+            font-family: "Permanent Marker";
+            font-size: 0.9rem;
+            transform: rotate(-1deg);
+            transition: all 0.2s;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        .plan-card:nth-child(even) {
+            transform: rotate(1deg);
+            box-shadow: 4px 4px 0 var(--neon-pink);
+        }
+
+        .plan-card:active {
+            transform: scale(0.95);
+        }
+
+        .plan-icon {
+            font-size: 2rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* VUELVEN LAS BOTELLAS */
+        .bottles-container {
+            height: 140px;
+            position: relative;
+            width: 100%;
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+        }
+
+        .bottle-float {
+            font-size: 2.8rem;
+            color: rgba(255, 255, 255, 0.95);
+            animation: bobbing 3s infinite ease-in-out;
+            cursor: pointer;
+            filter: drop-shadow(2px 2px 0 #000);
+            transition: transform 0.2s;
+            padding: 10px;
+        }
+
+        .bottle-float:active {
+            transform: scale(1.1) rotate(-10deg);
+            color: var(--neon-yellow);
+        }
+
+        @keyframes bobbing {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* BUTTONS */
+        .btn-punchy {
+            background: #000;
+            color: #fff;
+            border: 3px solid #fff;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-family: "Permanent Marker", sans-serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 5px 5px 0 var(--neon-pink);
+            text-transform: uppercase;
+            margin-top: 1.5rem;
+            width: 80%;
+            max-width: 250px;
+        }
+
+        .btn-punchy:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0 #000;
+        }
+
+        /* NAV CONTROLS */
+        .nav-controls {
+            position: fixed;
+            bottom: 1.5rem;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        .nav-arrow {
+            pointer-events: auto;
+            background: #fff;
+            color: #000;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            cursor: pointer;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0 #000;
+            transition: 0.1s;
+        }
+
+        .nav-arrow:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 #000;
+            background: var(--neon-yellow);
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 100;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .msg-paper {
+            background: var(--neon-yellow);
+            padding: 1.5rem;
+            width: 85%;
+            max-width: 350px;
+            transform: rotate(-2deg);
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0 var(--neon-pink);
+            font-family: "Permanent Marker";
+            text-align: center;
+            color: #000;
+            font-size: 1.1rem;
+        }
+
+        .poem-text {
+            font-family: "Poppins";
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .sticker {
+            position: absolute;
+            width: 70px;
+            z-index: 5;
+            pointer-events: none;
+            filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.3));
+            animation: floatSticker 5s infinite ease-in-out;
+        }
+
+        @keyframes floatSticker {
+
+            0%,
+            100% {
+                transform: rotate(5deg) translateY(0);
+            }
+
+            50% {
+                transform: rotate(-5deg) translateY(-10px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <audio id="miAudio" loop></audio>
+
+    <div class="giant-sun">
+        <div class="sun-rays" style="transform: translate(-50%, -50%) rotate(0deg)"></div>
+        <div class="sun-rays" style="transform: translate(-50%, -50%) rotate(45deg)"></div>
+        <div class="sun-rays" style="transform: translate(-50%, -50%) rotate(90deg)"></div>
+        <div class="sun-rays" style="transform: translate(-50%, -50%) rotate(135deg)"></div>
+    </div>
+
+    <div class="cloud" style="width: 80px; height: 35px; top: 8%; animation-duration: 25s"></div>
+    <div class="cloud" style="
+        width: 120px;
+        height: 45px;
+        top: 20%;
+        animation-duration: 35s;
+        animation-delay: -10s;
+      "></div>
+
+    <div id="bubbles-container"></div>
+
+    <img src="imagenes\Un Verano Sin Ti Wallpaper.jpg"
+        class="palm-tree palm-left" alt="palmera" />
+    <img src="imagenes\Un Verano Sin Ti Wallpaper.jpg"
+        class="palm-tree palm-right" alt="palmera" />
+
+    <div class="waves-container">
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <div class="pages-container">
+        <!-- P0: INTRO -->
+        <div class="page active" id="page-0">
+            <div class="subtitle">Capítulo 2</div>
+            <h1>Ojitos<br />Lindos</h1>
+
+            <div class="sad-heart-container" onclick="nextPage()">
+                <i class="fa-solid fa-heart sad-heart-body"></i>
+                <div class="sad-eye"></div>
+                <div class="sad-eye right"></div>
+                <div class="tear"></div>
+            </div>
+
+            <p class="romantic-text" style="font-size: 1.3rem">"Y yo te miré..."</p>
+            <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 5px">
+                (Toca el corazón)
+            </p>
+
+            <button class="btn-punchy" onclick="window.location.href='index.html'" style="
+            padding: 0.6rem 1.5rem;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            background: transparent;
+            width: auto;
+          ">
+                <i class="fa-solid fa-arrow-left"></i> Inicio
+            </button>
+        </div>
+
+        <!-- P1: MÚSICA -->
+        <div class="page" id="page-1">
+            <img src="https://cdn-icons-png.flaticon.com/512/763/763765.png" class="sticker"
+                style="top: 10px; right: 10px" alt="Sol" />
+
+            <h1>Playlist</h1>
+            <p class="romantic-text" style="color: var(--neon-yellow); margin-bottom: 0">
+                Selecciona un Vibe:
+            </p>
+
+            <div class="vinyl-container">
+                <div class="vinyl-label"><i class="fa-solid fa-music"></i></div>
+            </div>
+
+            <div style="
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1.2rem;
+            border-radius: 10px;
+            border: 2px solid #fff;
+            margin-top: 0.5rem;
+            width: 100%;
+            max-width: 320px;
+            text-align: center;
+          ">
+                <h3 id="song-title" style="
+              margin: 0;
+              font-family: 'Permanent Marker';
+              color: var(--neon-blue);
+              font-size: 1.2rem;
+            ">
+                    Ojitos Lindos
+                </h3>
+                <p id="song-lyrics" style="
+              font-family: 'Poppins';
+              font-style: italic;
+              margin: 10px 0 0 0;
+              font-size: 0.9rem;
+              line-height: 1.5;
+            ">
+                    "Te amo mi princesa, como no te lo imaginas"
+                </p>
+            </div>
+
+            <div class="music-controls">
+                <div class="control-btn" onclick="prevSong()">
+                    <i class="fa-solid fa-backward-step"></i>
+                </div>
+                <div class="control-btn" onclick="togglePlay()"
+                    style="background: var(--neon-yellow); font-size: 1.5rem">
+                    <i class="fa-solid fa-play" id="play-icon"></i>
+                </div>
+                <div class="control-btn" onclick="nextSong()">
+                    <i class="fa-solid fa-forward-step"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- P2: GALERÍA -->
+        <div class="page" id="page-2">
+            <h1>Recuerdos</h1>
+
+            <div class="photo-stack" id="photoStack">
+                <div class="photo-card" onclick="swipePhoto(this)">
+                    <img src="imagenes\5107630303487921519.jpg"
+                        alt="Abrazo" />
+                    <p>Tú y Yo ❤️</p>
+                </div>
+                <div class="photo-card" onclick="swipePhoto(this)">
+                    <img src="imagenes\5107630303487921520.jpg"
+                        alt="Felicidad" />
+                    <p>Summer Vibe 🌊</p>
+                </div>
+                <div class="photo-card" onclick="swipePhoto(this)">
+                    <img src="imagenes\5015085608073890758.jpg"
+                        alt="Ojos" />
+                    <p>Esa Mirada 👀</p>
+                </div>
+            </div>
+
+            <p style="
+            font-family: 'Permanent Marker';
+            color: var(--neon-yellow);
+            font-size: 1.1rem;
+            margin-top: 1rem;
+          ">
+                ¡Desliza para ver!
+            </p>
+        </div>
+
+        <!-- P3: PLANES -->
+        <div class="page" id="page-3">
+            <h1>Planes</h1>
+            <p class="romantic-text">Cosas que sueño contigo:</p>
+
+            <div class="plans-grid">
+                <div class="plan-card"
+                    onclick="showMsg('🌅 Atardecer', 'Ver caer el sol tomados de la mano. Sin hablar, solo sintiendo.')">
+                    <span class="plan-icon">🌅</span> Atardecer
+                </div>
+                <div class="plan-card"
+                    onclick="showMsg('🍦 Helado', 'Compartir uno aunque se nos derrita en las manos.')">
+                    <span class="plan-icon">🍧</span> Helado
+                </div>
+                <div class="plan-card"
+                    onclick="showMsg('✨ Estrellas', 'Acostarnos en el suelo a contar estrellas hasta dormirnos.')">
+                    <span class="plan-icon">🌌</span> Noche
+                </div>
+                <div class="plan-card"
+                    onclick="showMsg(' Caminar', 'Escapar sin rumbo fijo, solo tú, yo y el paisaje.')">
+                    <span class="plan-icon">🗺️</span> Roadtrip
+                </div>
+            </div>
+        </div>
+
+        <!-- P4: POESÍA -->
+        <div class="page" id="page-4">
+            <h1>Para Ti</h1>
+
+            <div class="poem-block">
+                "No fuiste este mes,<br />
+                fuiste tu todo el tiempo<br /><br />
+                No fuiste una ola,<br />
+                fuiste el mar completo.<br /><br />
+                En tus ojos no vi el reflejo del sol,<br />
+                vi la luz que me faltaba."
+            </div>
+
+            <i class="fa-solid fa-pen-nib" style="margin-top: 2rem; font-size: 2rem; color: var(--neon-yellow)"></i>
+        </div>
+
+        <!-- P5: MENSAJES (VUELVEN LAS BOTELLAS) -->
+        <div class="page" id="page-5">
+            <h1>El Mar</h1>
+            <p class="romantic-text">Secretos en la marea...</p>
+
+            <div class="bottles-container">
+                <i class="fa-solid fa-wine-bottle bottle-float" style="animation-delay: 0s"
+                    onclick="showMsg('Secreto 1', 'Eres mi lugar favorito en el mundo, donde el ruido se apaga y solo existimos tú y yo. 🌍❤️')"></i>
+                <i class="fa-solid fa-wine-bottle bottle-float" style="animation-delay: 1s"
+                    onclick="showMsg('Secreto 2', 'Gracias por hacerme sentir tan vivo, como si fuera verano todos los días. ✨')"></i>
+                <i class="fa-solid fa-wine-bottle bottle-float" style="animation-delay: 2s"
+                    onclick="showMsg('Secreto 3', 'Te amo infinitamente asi como el universo no tiene fin.🚀')"></i>
+            </div>
+
+            <p style="font-size: 0.8rem; margin-top: 1.5rem">(Toca las botellas)</p>
+        </div>
+
+        <!-- P6: ARENA -->
+        <div class="page" id="page-6">
+            <h1>Promesa</h1>
+            <div style="
+            background: rgba(255, 235, 59, 0.2);
+            border: 2px dashed #fff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 320px;
+            min-height: 120px;
+            font-family: 'Permanent Marker';
+            font-size: 1.3rem;
+            color: #fff;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+          " contenteditable="true">
+                Escribe tu nombre aquí...
+            </div>
+            <button class="btn-punchy" onclick="createConfetti()">
+                ¡Sellar Promesa!
+            </button>
+        </div>
+
+        <!-- P7: FINAL -->
+        <div class="page" id="page-7">
+            <h1 style="font-size: 3rem">Por Siempre</h1>
+            <img src="https://cdn-icons-png.flaticon.com/512/2892/2892679.png" style="
+            width: 100px;
+            margin: 1.5rem 0;
+            filter: drop-shadow(4px 4px 0 #000);
+          " alt="Delfin" />
+
+            <p class="romantic-text" style="font-size: 1.8rem; color: var(--neon-yellow)">
+                Tú y Yo.
+            </p>
+
+            <button class="btn-punchy" onclick="window.location.href='index.html'" style="
+            background: var(--neon-pink);
+            border-color: #000;
+            font-size: 0.9rem;
+          ">
+                Volver al Cap 1
+            </button>
+        </div>
+    </div>
+
+    <!-- CONTROLES -->
+    <div class="nav-controls">
+        <button class="nav-arrow" id="btn-prev" onclick="prevPage()">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="nav-arrow" id="btn-next" onclick="nextPage()">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal" onclick="closeMsg()">
+        <div class="msg-paper" onclick="event.stopPropagation()">
+            <h2 id="modal-title" style="
+            margin: 0 0 10px 0;
+            border-bottom: 2px solid #000;
+            display: inline-block;
+          "></h2>
+            <p id="modal-text" class="poem-text"></p>
+            <div style="margin-top: 15px; font-size: 2rem">❤️</div>
+            <button onclick="closeMsg()" style="
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            font-family: 'Permanent Marker';
+            margin-top: 15px;
+            cursor: pointer;
+            border-radius: 20px;
+          ">
+                Cerrar
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. LISTA DE CANCIONES (AQUÍ PONES TUS MP3) ---
+        const songs = [
+            {
+                title: "Ojitos Lindos",
+                src: "audio/Bad_Bunny_ft_Bomba_Estéreo_Ojitos_Lindos_Video_Oficial_Un_Verano.mp3",
+                txt: '"Te dedico esta canción con el corazón en la mano, porque durante mucho tiempo la escuché y pensé que nunca conocería a alguien que me hiciera sentir lo que dice la letra. Pensé que esa conexión tan pura era solo una fantasía o algo que le pasaba a los demás, pero no a mí. Guardé estas palabras sin saber que te estaba esperando a ti. Hoy, al mirarte a los ojos, entiendo que no es que la canción fuera exagerada, es que simplemente no habías llegado tú para darle sentido. Gracias por ser la razón por la que hoy, por fin, esta canción tiene un dueño."',
+            },
+            {
+                title: "Encantadora",
+                src: "audio/Yandel - Encantadora (Official Video)(MP3_160K).mp3",
+                txt: '"Tú tienes algo que me encanta, tienes algo que me fascina..."',
+            },
+            {
+                title: "Adicto",
+                src: "audio/Tainy_ Anuel AA_ Ozuna - Adicto (Official Video)(MP3_160K).mp3",
+                txt: '"Es que tú me tienes en un viaje..."',
+            },
+            {
+                title: "No es justo",
+                src: "audio/J Balvin_ Zion _ Lennox - No Es Justo (Audio)(MP3_160K).mp3",
+                txt: '"Sabes la historia de esta cancion mi princes, amo verte bailar y que seas tu, lo amo muchisimo!!!!!!"',
+            },
+        ];
+
+        let currentSongIndex = 0;
+        let isMusicPlaying = false;
+
+        function loadSong(index) {
+            const audio = document.getElementById("miAudio");
+            document.getElementById("song-title").innerText = songs[index].title;
+            document.getElementById("song-lyrics").innerText = songs[index].txt;
+            audio.src = songs[index].src;
+        }
+
+        function nextSong() {
+            currentSongIndex = (currentSongIndex + 1) % songs.length;
+            loadSong(currentSongIndex);
+            if (isMusicPlaying) document.getElementById("miAudio").play();
+        }
+
+        function prevSong() {
+            currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length;
+            loadSong(currentSongIndex);
+            if (isMusicPlaying) document.getElementById("miAudio").play();
+        }
+
+        function togglePlay() {
+            const audio = document.getElementById("miAudio");
+            if (!audio.src || audio.src === window.location.href)
+                loadSong(currentSongIndex);
+
+            if (audio.paused) {
+                audio.play();
+                isMusicPlaying = true;
+            } else {
+                audio.pause();
+                isMusicPlaying = false;
+            }
+            updatePlayerUI();
+        }
+
+        function updatePlayerUI() {
+            const icon = document.getElementById("play-icon");
+            const vinyl = document.querySelector(".vinyl-container");
+            if (isMusicPlaying) {
+                icon.className = "fa-solid fa-pause";
+                vinyl.style.animationPlayState = "running";
+            } else {
+                icon.className = "fa-solid fa-play";
+                vinyl.style.animationPlayState = "paused";
+            }
+        }
+
+        // --- BURBUJAS DE CORAZÓN ---
+        function createBubbles() {
+            const container = document.getElementById("bubbles-container");
+            for (let i = 0; i < 12; i++) {
+                const b = document.createElement("div");
+                b.classList.add("bubble-heart");
+                b.innerHTML = ["❤️", "🫧", "✨"][Math.floor(Math.random() * 3)];
+                b.style.left = Math.random() * 100 + "vw";
+                b.style.animationDuration = Math.random() * 5 + 6 + "s";
+                b.style.animationDelay = Math.random() * 5 + "s";
+                container.appendChild(b);
+            }
+        }
+        createBubbles();
+
+        // --- NAVEGACIÓN ---
+        let currentPage = 0;
+        const totalPages = 8;
+
+        function updateUI() {
+            document.querySelectorAll(".page").forEach((p, i) => {
+                if (i === currentPage) {
+                    p.classList.add("active");
+                } else {
+                    p.classList.remove("active");
+                }
+            });
+            document.getElementById("btn-prev").style.display =
+                currentPage === 0 ? "none" : "flex";
+            document.getElementById("btn-next").style.display =
+                currentPage === totalPages - 1 ? "none" : "flex";
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages - 1) {
+                currentPage++;
+                updateUI();
+                // Intento de autoplay al interactuar
+                const audio = document.getElementById("miAudio");
+                if (audio.paused && !audio.src) {
+                    loadSong(0);
+                    togglePlay();
+                }
+            }
+        }
+        function prevPage() {
+            if (currentPage > 0) {
+                currentPage--;
+                updateUI();
+            }
+        }
+
+        // --- SWIPE FOTOS ---
+        function swipePhoto(card) {
+            card.classList.add("swiped");
+            setTimeout(() => {
+                document.getElementById("photoStack").prepend(card);
+                setTimeout(() => card.classList.remove("swiped"), 100);
+            }, 500);
+        }
+
+        // --- MODAL ---
+        function showMsg(title, text) {
+            document.getElementById("modal-title").innerText = title;
+            document.getElementById("modal-text").innerText = text;
+            document.getElementById("modal").classList.add("open");
+        }
+        function closeMsg() {
+            document.getElementById("modal").classList.remove("open");
+        }
+
+        // --- CONFETI ---
+        function createConfetti() {
+            for (let i = 0; i < 40; i++) {
+                const c = document.createElement("div");
+                c.style.position = "fixed";
+                c.style.left = "50%";
+                c.style.top = "50%";
+                c.style.width = "8px";
+                c.style.height = "8px";
+                c.style.background = ["#FFEB3B", "#FF007F", "#00E5FF"][
+                    Math.floor(Math.random() * 3)
+                ];
+                c.style.zIndex = 200;
+                document.body.appendChild(c);
+                setTimeout(() => {
+                    c.style.transition = "all 1s";
+                    c.style.transform = `translate(${Math.random() * 300 - 150}px, ${Math.random() * 300 - 150
+                        }px) rotate(720deg)`;
+                    c.style.opacity = 0;
+                }, 10);
+                setTimeout(() => c.remove(), 1000);
+            }
+        }
+
+        updateUI();
+        // Cargar primera canción al inicio
+        window.onload = () => {
+            document.getElementById("song-title").innerText = songs[0].title;
+            document.getElementById("song-lyrics").innerText = songs[0].txt;
+        };
+    </script>
+</body>
+
+</html>
